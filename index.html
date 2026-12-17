@@ -1,564 +1,216 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Dharmik Champaneri — Data Scientist, ML &amp; Analytics Engineer | Berlin</title>
-<meta name="description" content="Dharmik Champaneri — M.Sc. Data Science candidate in Berlin (graduating Feb 2027), IEEE ICAI '26 author. Python, SQL, FastAPI, Docker, scikit-learn, Power BI. Projects in F1 analytics, IoT anomaly detection, and NLP.">
-<meta property="og:title" content="Dharmik Champaneri — Data Scientist, ML &amp; Analytics Engineer | Berlin">
-<meta property="og:description" content="Data Scientist · ML &amp; Analytics. Python · SQL · FastAPI · Docker · scikit-learn · Power BI. M.Sc. Data Science @ UE Potsdam.">
-<meta property="og:type" content="website">
-<meta name="twitter:card" content="summary">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 fill=%22%2312141a%22/><text x=%2250%22 y=%2268%22 font-size=%2260%22 text-anchor=%22middle%22 fill=%22%23f2b134%22 font-family=%22monospace%22>D</text></svg>">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dharmik Champaneri | Data Scientist, ML &amp; Analytics | Berlin</title>
+<meta name="description" content="Data science M.Sc. student in Berlin. F1 performance modelling, smart-building anomaly detection, NLP and data pipelines. Open to Werkstudent roles in Germany.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=IBM+Plex+Sans:wght@400;500&family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet">
 <style>
-  :root{
-    --bg:#12141a;
-    --bg-raised:#191c24;
-    --paper:#f2efe8;
-    --line:rgba(242,239,232,0.10);
-    --line-strong:rgba(242,239,232,0.22);
-    --muted:#9da2b2;
-    --amber:#f2b134;
-    --signal:#3ddc97;
-    --mono:'IBM Plex Mono', monospace;
-    --display:'Space Grotesk', sans-serif;
-    --body:'Inter', sans-serif;
-  }
-  *{box-sizing:border-box;}
-  html{scroll-behavior:smooth;}
-  body{
-    margin:0; background:var(--bg); color:var(--paper);
-    font-family:var(--body); overflow-x:hidden;
-    -webkit-font-smoothing:antialiased;
-  }
-  #bg-canvas{position:fixed; inset:0; z-index:0; opacity:0.55;}
-  a{color:inherit; text-decoration:none;}
-  a:focus-visible, button:focus-visible{outline:2px solid var(--amber); outline-offset:3px;}
-
-  /* ---------- NAV ---------- */
-  nav{
-    position:fixed; top:0; left:0; right:0; z-index:50;
-    display:flex; justify-content:space-between; align-items:center;
-    padding:20px clamp(20px,5vw,56px);
-    background:rgba(18,20,26,0.72); backdrop-filter:blur(14px);
-    border-bottom:1px solid var(--line);
-  }
-  .nav-id{font-family:var(--display); font-weight:600; font-size:15px; letter-spacing:0.02em;}
-  .nav-id span{color:var(--muted); font-weight:400;}
-  .nav-links{display:flex; align-items:center; gap:28px; font-family:var(--mono); font-size:12px; letter-spacing:0.08em; text-transform:uppercase;}
-  .nav-links a{color:var(--muted); position:relative; padding-bottom:2px; transition:color .2s;}
-  .nav-links a:hover{color:var(--amber);}
-  .nav-links a::after{content:'';position:absolute;left:0;bottom:-4px;width:0;height:1px;background:var(--amber);transition:width .25s;}
-  .nav-links a:hover::after{width:100%;}
-  .nav-links .btn-primary{padding:9px 16px;}
-  .nav-toggle{
-    display:none; background:none; border:1px solid var(--line-strong); color:var(--paper);
-    width:38px; height:38px; border-radius:2px; cursor:pointer; position:relative;
-  }
-  .nav-toggle span, .nav-toggle span::before, .nav-toggle span::after{
-    content:''; position:absolute; left:9px; width:20px; height:2px; background:var(--paper); transition:.2s;
-  }
-  .nav-toggle span{top:18px;}
-  .nav-toggle span::before{top:-6px;}
-  .nav-toggle span::after{top:6px;}
-  .nav-toggle[aria-expanded="true"] span{background:transparent;}
-  .nav-toggle[aria-expanded="true"] span::before{transform:rotate(45deg); top:0;}
-  .nav-toggle[aria-expanded="true"] span::after{transform:rotate(-45deg); top:0;}
-
-  @media (max-width:820px){
-    .nav-links{
-      display:flex; flex-direction:column; align-items:flex-start; gap:0;
-      position:fixed; top:65px; left:0; right:0; background:var(--bg-raised);
-      border-bottom:1px solid var(--line); padding:8px clamp(20px,5vw,56px) 20px;
-      transform:translateY(-8px); opacity:0; pointer-events:none; transition:.2s;
-    }
-    .nav-links.open{transform:translateY(0); opacity:1; pointer-events:auto;}
-    .nav-links a{padding:14px 0; width:100%; border-bottom:1px solid var(--line);}
-    .nav-links .btn-primary{margin-top:12px; text-align:center;}
-    .nav-toggle{display:block;}
-  }
-
-  main{position:relative; z-index:1; max-width:1080px; margin:0 auto; padding:0 clamp(20px,5vw,56px);}
-
-  /* ---------- HERO ---------- */
-  .hero{
-    padding:160px 0 80px; border-bottom:1px solid var(--line);
-    display:grid; grid-template-columns:1fr 240px; gap:56px; align-items:start;
-  }
-  .hero-main{min-width:0;}
-  .hero-eyebrow{
-    font-family:var(--mono); font-size:12px; letter-spacing:0.14em; text-transform:uppercase;
-    color:var(--signal); display:flex; align-items:center; gap:10px; margin-bottom:28px; flex-wrap:wrap;
-  }
-  .dot{width:6px; height:6px; border-radius:50%; background:var(--signal); box-shadow:0 0 8px var(--signal); animation:pulse 2s infinite; flex-shrink:0;}
-  @keyframes pulse{0%,100%{opacity:1;}50%{opacity:.35;}}
-  @media (prefers-reduced-motion: reduce){ .dot{animation:none;} }
-  h1{
-    font-family:var(--display); font-weight:700; letter-spacing:-0.02em;
-    font-size:clamp(38px,6.4vw,84px); line-height:0.98; margin:0 0 28px;
-  }
-  h1 .accent{color:var(--amber);}
-  .hero-sub{
-    font-size:clamp(16px,2vw,19px); color:var(--muted); max-width:620px; line-height:1.65; margin:0 0 40px;
-  }
-  .hero-sub strong{color:var(--paper); font-weight:600;}
-  .hero-cta{display:flex; gap:16px; flex-wrap:wrap;}
-  .btn{
-    font-family:var(--mono); font-size:12px; letter-spacing:0.08em; text-transform:uppercase;
-    padding:14px 26px; border-radius:2px; transition:all .2s; display:inline-block;
-  }
-  .btn-primary{background:var(--amber); color:#12141a; font-weight:600;}
-  .btn-primary:hover{background:#ffc85c; transform:translateY(-1px);}
-  .btn-ghost{border:1px solid var(--line-strong); color:var(--paper);}
-  .btn-ghost:hover{border-color:var(--amber); color:var(--amber);}
-
-  /* ---------- HERO PHOTO ---------- */
-  .hero-photo{position:relative; flex-shrink:0;}
-  .photo-frame{
-    position:relative; width:100%; aspect-ratio:3/4;
-    border:1px solid var(--line-strong); background:var(--bg-raised); overflow:hidden;
-  }
-  .photo-frame img{
-    width:100%; height:100%; object-fit:cover; object-position:top center;
-    filter:grayscale(20%) contrast(1.04) brightness(0.96);
-    display:block;
-  }
-  .photo-fallback{
-    width:100%; height:100%; display:none; align-items:center; justify-content:center;
-    font-family:var(--display); font-size:64px; font-weight:700; color:var(--amber);
-    background:var(--bg-raised);
-  }
-  .photo-frame.broken img{display:none;}
-  .photo-frame.broken .photo-fallback{display:flex;}
-  .photo-frame::before, .photo-frame::after,
-  .photo-corner-tl, .photo-corner-br{
-    content:''; position:absolute; width:16px; height:16px; z-index:2; pointer-events:none;
-  }
-  .photo-frame::before{top:-1px; left:-1px; border-top:2px solid var(--amber); border-left:2px solid var(--amber);}
-  .photo-frame::after{bottom:-1px; right:-1px; border-bottom:2px solid var(--amber); border-right:2px solid var(--amber);}
-  .photo-meta{
-    display:flex; justify-content:space-between; margin-top:12px;
-    font-family:var(--mono); font-size:10px; letter-spacing:0.08em; text-transform:uppercase; color:var(--muted);
-  }
-  .photo-meta .live{color:var(--signal);}
-  @media (max-width:820px){
-    .hero{grid-template-columns:1fr; padding-top:132px;}
-    .hero-photo{width:160px; order:-1; margin-bottom:8px;}
-  }
-
-  /* ---------- TIMING STRIP (signature element) ---------- */
-  .timing-strip{
-    display:grid; grid-template-columns:repeat(4,1fr); border-bottom:1px solid var(--line);
-  }
-  .timing-cell{
-    padding:22px clamp(16px,3vw,28px); border-right:1px solid var(--line);
-    font-family:var(--mono);
-  }
-  .timing-cell:last-child{border-right:none;}
-  .timing-label{font-size:10px; letter-spacing:0.12em; text-transform:uppercase; color:var(--muted); margin-bottom:8px;}
-  .timing-val{font-size:clamp(18px,2.4vw,26px); font-weight:600; color:var(--paper);}
-  .timing-val .unit{font-size:12px; color:var(--muted); font-weight:400; margin-left:2px;}
-  .timing-val.up{color:var(--signal);}
-  @media (max-width:720px){ .timing-strip{grid-template-columns:repeat(2,1fr);} .timing-cell:nth-child(2){border-right:none;} }
-
-  /* ---------- SECTION HEADERS ---------- */
-  .sec-head{padding:72px 0 8px; display:flex; align-items:baseline; gap:14px;}
-  .sec-tag{font-family:var(--mono); font-size:12px; color:var(--amber); letter-spacing:0.1em;}
-  .sec-title{font-family:var(--display); font-size:clamp(24px,3vw,32px); font-weight:600; margin:0;}
-  .sec-desc{color:var(--muted); max-width:560px; margin:12px 0 40px; line-height:1.6; font-size:15px;}
-
-  /* ---------- WORK GRID ---------- */
-  .work-grid{display:grid; grid-template-columns:1fr 1fr; gap:1px; background:var(--line); border:1px solid var(--line); margin-bottom:24px;}
-  @media (max-width:800px){ .work-grid{grid-template-columns:1fr;} }
-  .card{background:var(--bg-raised); padding:32px; transition:background .25s;}
-  .card:hover{background:#1e2129;}
-  .card-tag{font-family:var(--mono); font-size:11px; color:var(--muted); letter-spacing:0.08em;}
-  .card h3{font-family:var(--display); font-size:23px; margin:10px 0 12px; font-weight:600;}
-  .card:hover h3{color:var(--amber);}
-  .card p{color:var(--muted); font-size:14px; line-height:1.6; margin:0 0 14px;}
-  .card p.card-detail{font-size:13px; line-height:1.65; margin:0 0 18px; padding-left:14px; border-left:2px solid var(--line-strong);}
-  .card-stats{display:flex; gap:28px; border-top:1px solid var(--line); padding-top:16px;}
-  .card-stats div{font-family:var(--mono);}
-  .card-stats .k{font-size:10px; color:var(--muted); text-transform:uppercase; letter-spacing:0.08em; display:block; margin-bottom:4px;}
-  .card-stats .v{font-size:17px; font-weight:600; color:var(--signal);}
-  .card-links{margin-top:20px; padding-top:16px; border-top:1px solid var(--line); font-family:var(--mono); font-size:12px; display:flex; gap:20px;}
-  .card-links a{color:var(--muted); border-bottom:1px solid var(--line-strong);}
-  .card-links a:hover{color:var(--amber); border-color:var(--amber);}
-
-  /* ---------- STACK / SKILLS ---------- */
-  .stack{display:grid; grid-template-columns:repeat(3,1fr); gap:36px; margin-bottom:96px;}
-  @media (max-width:720px){ .stack{grid-template-columns:1fr;} }
-  .stack-col h4{
-    font-family:var(--mono); font-size:11px; letter-spacing:0.1em; text-transform:uppercase;
-    color:var(--muted); margin:0 0 18px; padding-bottom:10px; border-bottom:1px solid var(--line-strong);
-  }
-  .stack-col ul{list-style:none; margin:0; padding:0;}
-  .stack-col li{
-    font-family:var(--mono); font-size:14px; padding:9px 0; border-bottom:1px solid var(--line);
-    display:flex; justify-content:space-between; color:var(--paper);
-  }
-  .stack-col li span{color:var(--muted); font-size:12px;}
-
-  /* ---------- EXPERIENCE / EDUCATION ---------- */
-  .exp-card{
-    background:var(--bg-raised); border:1px solid var(--line); padding:32px; margin-bottom:24px;
-    display:grid; grid-template-columns:180px 1fr; gap:28px;
-  }
-  @media (max-width:720px){ .exp-card{grid-template-columns:1fr; gap:12px;} }
-  .exp-when{font-family:var(--mono); font-size:12px; color:var(--muted); letter-spacing:0.04em;}
-  .exp-when .status{display:inline-flex; align-items:center; gap:6px; color:var(--signal); margin-top:8px; font-size:11px; text-transform:uppercase; letter-spacing:0.08em;}
-  .exp-body h3{font-family:var(--display); font-size:19px; margin:0 0 4px; font-weight:600;}
-  .exp-body .exp-org{font-family:var(--mono); font-size:12px; color:var(--amber); margin-bottom:14px;}
-  .exp-body ul{margin:0; padding-left:18px; color:var(--muted); font-size:14px; line-height:1.7;}
-  .exp-body ul li::marker{color:var(--line-strong);}
-
-  .edu-cert-grid{display:grid; grid-template-columns:1fr 1fr; gap:1px; background:var(--line); border:1px solid var(--line); margin-top:24px; margin-bottom:96px;}
-  @media (max-width:800px){ .edu-cert-grid{grid-template-columns:1fr;} }
-  .edu-cert-col{background:var(--bg-raised); padding:32px;}
-  .edu-cert-col h4{
-    font-family:var(--mono); font-size:11px; letter-spacing:0.1em; text-transform:uppercase;
-    color:var(--muted); margin:0 0 20px; padding-bottom:10px; border-bottom:1px solid var(--line-strong);
-  }
-  .edu-item{margin-bottom:20px;}
-  .edu-item:last-child{margin-bottom:0;}
-  .edu-item .deg{font-family:var(--display); font-size:16px; font-weight:600; margin-bottom:3px;}
-  .edu-item .inst{font-family:var(--mono); font-size:12px; color:var(--muted);}
-  .cert-item{
-    display:flex; justify-content:space-between; align-items:baseline; gap:12px;
-    padding:11px 0; border-bottom:1px solid var(--line); font-size:14px;
-  }
-  .cert-item:last-child{border-bottom:none;}
-  .cert-item .badge{
-    font-family:var(--mono); font-size:10px; letter-spacing:0.06em; text-transform:uppercase; color:var(--signal);
-    white-space:nowrap;
-  }
-
-  /* ---------- ABOUT STRIP ---------- */
-  .about{padding:56px 0 96px; border-top:1px solid var(--line); display:grid; grid-template-columns:1fr 1fr; gap:56px;}
-  @media (max-width:800px){ .about{grid-template-columns:1fr; gap:32px;} }
-  .about p{color:var(--muted); line-height:1.75; font-size:15px; margin:0 0 16px;}
-  .about strong{color:var(--paper);}
-  .about .aside{font-family:var(--mono); font-size:12px; color:var(--muted); margin-top:20px;}
-
-  /* ---------- CONTACT ---------- */
-  footer{border-top:1px solid var(--line); padding:80px 0 48px;}
-  footer h2{font-family:var(--display); font-size:clamp(32px,5vw,52px); font-weight:700; margin:0 0 32px; letter-spacing:-0.02em;}
-  .contact-links{display:flex; gap:36px; flex-wrap:wrap; font-family:var(--mono); font-size:13px; text-transform:uppercase; letter-spacing:0.06em; margin-bottom:56px;}
-  .contact-links a{padding-bottom:4px; border-bottom:1px solid var(--line-strong); transition:.2s;}
-  .contact-links a:hover{color:var(--amber); border-color:var(--amber);}
-  .foot-meta{font-family:var(--mono); font-size:11px; color:var(--muted); display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px;}
+:root{--bg:#0d141b;--panel:rgba(18,27,37,.86);--ink:#e8edf1;--muted:#9bacba;--line:#2a3846;
+--red:#ff4d63;--teal:#3fc1b9;--amber:#f5b942;--violet:#9b8cff;
+--head:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;--body:"IBM Plex Sans","Helvetica Neue",Arial,sans-serif;--mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 var(--body)}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+#graph{position:fixed;inset:0;width:100%;height:100%;z-index:0}
+nav.top{position:fixed;top:16px;left:16px;right:16px;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:12px;pointer-events:none}
+nav.top>*{pointer-events:auto;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 14px;backdrop-filter:blur(8px)}
+nav.top .name{font:700 15px var(--head);text-decoration:none}
+nav.top .links{display:flex;gap:16px;font-size:15px}
+nav.top .links a{text-decoration:none;color:var(--muted)}
+nav.top .links a:hover{color:var(--ink)}
+.dots{position:fixed;right:18px;top:50%;transform:translateY(-50%);z-index:5;display:flex;flex-direction:column;gap:12px}
+.dots a{width:10px;height:10px;border-radius:50%;border:2px solid var(--muted);display:block}
+.dots a.on{background:var(--red);border-color:var(--red)}
+main{position:relative;z-index:2}
+section{min-height:100vh;display:flex;align-items:center;padding:96px 6vw 64px}
+.panel{max-width:480px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:26px;backdrop-filter:blur(8px)}
+.term{font:400 13.5px/1.7 var(--mono);background:#0a1016;border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin:0 0 20px;color:var(--muted);overflow-wrap:anywhere}
+.term b{color:var(--teal);font-weight:400}
+h1,h2{font-family:var(--head);margin:0;line-height:1.05}
+h1{font-size:clamp(44px,7vw,84px);font-weight:800;letter-spacing:-.03em}
+h2{font-size:clamp(28px,3.4vw,38px);font-weight:800;letter-spacing:-.02em;margin-bottom:12px}
+.panel p{margin:0 0 14px}
+.res{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 16px;padding:0;list-style:none}
+.res li{border:1px solid var(--line);border-radius:99px;padding:3px 12px;font-size:14px;color:var(--muted)}
+.links a{margin-right:18px;font-weight:500;text-decoration-color:var(--red);text-underline-offset:4px}
+.btn{display:inline-block;padding:11px 18px;border-radius:8px;text-decoration:none;font-weight:500;border:2px solid var(--ink);margin:6px 8px 0 0}
+.btn.p{background:var(--ink);color:var(--bg)}
+.btn:hover{border-color:var(--red)}
+#face{justify-content:space-between;gap:4vw}
+#face .intro{max-width:520px}
+#face .intro p{color:var(--muted);max-width:46ch;margin:18px 0 0}
+#portrait{width:min(42vw,420px);height:min(52vw,520px);flex:none}
+.cue{margin-top:28px;font:400 13px var(--mono);color:var(--muted)}
+.path{list-style:none;margin:0 0 14px;padding:0 0 0 18px;border-left:2px solid var(--line)}
+.path li{margin-bottom:10px}
+.path span{display:block;color:var(--muted);font-size:15px}
+@media (max-width:820px){
+ #face{flex-direction:column;justify-content:center;text-align:left;align-items:flex-start;gap:8px}
+ #portrait{width:70vw;height:80vw;align-self:center}
+ nav.top .links{display:none}
+ .dots{display:none}
+ .panel{max-width:100%}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-
-<canvas id="bg-canvas" aria-hidden="true"></canvas>
-
-<nav>
-  <div class="nav-id">DHARMIK CHAMPANERI <span>/ Berlin, Germany</span></div>
-  <button class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Toggle navigation menu"><span></span></button>
-  <div class="nav-links" id="nav-links">
-    <a href="#work">Work</a>
-    <a href="#stack">Stack</a>
-    <a href="#experience">Experience</a>
-    <a href="#about">About</a>
-    <a href="#contact">Contact</a>
-  </div>
+<canvas id="graph" aria-hidden="true"></canvas>
+<nav class="top">
+  <a class="name" href="#face">Dharmik Champaneri</a>
+  <div class="links"><a href="#f1">Projects</a><a href="#path">About</a><a href="#contact">Contact</a><a href="cv.pdf" download>CV</a></div>
 </nav>
+<div class="dots" id="dots" aria-hidden="true"></div>
 
 <main>
-
-  <section class="hero" id="top">
-    <div class="hero-main">
-      <div class="hero-eyebrow"><span class="dot"></span> M.SC. DATA SCIENCE (GRADUATING FEB 2027) · OPEN TO FULL-TIME DATA SCIENCE, ML &amp; ANALYTICS ROLES (GERMANY &amp; EUROPE)</div>
-      <h1>Data that has to<br>survive <span class="accent">the real world.</span></h1>
-      <p class="hero-sub">
-        I'm Dharmik — a Data Scientist, ML Engineer &amp; Analytics Builder who treats a dashboard the way a race
-        engineer treats a stint plan: <strong>it only counts if it holds up under real conditions</strong>,
-        in front of a stakeholder, not just on a clean test set. I build the pipeline, the model, and the
-        dashboard that makes the result usable — currently applied to Formula&nbsp;1 performance analytics
-        and building-energy monitoring.
-      </p>
-      <div class="hero-cta">
-        <a href="#work" class="btn btn-primary">View the work</a>
-        <a href="https://github.com/DevDharmik" class="btn btn-ghost">GitHub ↗</a>
-      </div>
+  <section id="face" data-focus="none">
+    <div class="intro">
+      <h1>Dharmik Champaneri</h1>
+      <p>Data science M.Sc. student in Berlin. I build models that show their work: what drives a prediction, and why a sensor reading was flagged.</p>
+      <p class="cue">Scroll to follow the projects</p>
     </div>
-    <div class="hero-photo">
-      <div class="photo-frame" id="photo-frame">
-        <img src="profile.jpg" alt="Dharmik Champaneri" onerror="document.getElementById('photo-frame').classList.add('broken')">
-        <div class="photo-fallback" aria-hidden="true">D</div>
-      </div>
-      <div class="photo-meta">
-        <span class="live">● Open to work</span>
-        <span>Berlin, Germany</span>
-      </div>
+    <canvas id="portrait" role="img" aria-label="Dot-matrix portrait of Dharmik"></canvas>
+  </section>
+
+  <section id="f1" data-focus="f1">
+    <div class="panel">
+      <p class="term"><b>thought</b> Can race results become a sponsorship signal?<br><b>action</b> model(constructor, season)<br><b>result</b> R² 0.976, podium AUC-ROC 0.928</p>
+      <h2>PitWall Intelligence</h2>
+      <p>My M.Sc. capstone. Gradient boosting predicts constructor points and podium chances across the 2014 to 2025 hybrid era. SHAP shows grid position carries most of the signal.</p>
+      <ul class="res"><li>Python</li><li>scikit-learn</li><li>SHAP</li><li>Streamlit</li></ul>
+      <p class="links"><a href="https://nnx9pdbkj7agwwsbn2m7bb.streamlit.app/" rel="noopener">Live dashboard</a><a href="https://github.com/DevDharmik/Pitwall-intelligence" rel="noopener">Code</a></p>
     </div>
   </section>
 
-  <div class="timing-strip">
-    <div class="timing-cell">
-      <div class="timing-label">PitWall · Test R²</div>
-      <div class="timing-val up">0.976</div>
-    </div>
-    <div class="timing-cell">
-      <div class="timing-label">Podium Model · AUC-ROC</div>
-      <div class="timing-val up">0.928</div>
-    </div>
-    <div class="timing-cell">
-      <div class="timing-label">Smart Building · Records</div>
-      <div class="timing-val">4.9<span class="unit">M</span></div>
-    </div>
-    <div class="timing-cell">
-      <div class="timing-label">Sentiment · F1-score</div>
-      <div class="timing-val">91<span class="unit">%</span></div>
-    </div>
-  </div>
-
-  <section id="work">
-    <div class="sec-head"><span class="sec-tag">01</span><h2 class="sec-title">Selected Work</h2></div>
-    <p class="sec-desc">Five projects spanning motorsport analytics, IoT anomaly detection, ETL pipelines, and NLP — each one built end-to-end, from raw data to a dashboard someone can actually use.</p>
-
-    <div class="work-grid">
-      <div class="card">
-        <span class="card-tag">CAPSTONE · MOTORSPORT ANALYTICS</span>
-        <h3>PitWall Intelligence</h3>
-        <p>A stakeholder-facing dashboard that turns 11 seasons of F1 telemetry (2014–2024, 112 constructor-seasons) into a two-dimensional Brand Value Index — Performance (60%) plus Consistency (40%) — for a sponsorship market worth roughly $1.8B a year that's still priced mostly on perception.</p>
-        <p class="card-detail">The finding that held up across every sprint: qualifying gap-to-pole correlates with end-of-season points at r ≈ −0.79. The BVI tracks the official standings (Spearman ρ ≈ 0.72) but isn't a copy of them — 2018 Williams finished 10th on points but ranked 3rd on the index, and McLaren's 2024 resurgence scored 85.6/100, which the model caught before the headlines did.</p>
-        <div class="card-stats">
-          <div><span class="k">Test R²</span><span class="v">0.976</span></div>
-          <div><span class="k">AUC-ROC</span><span class="v">0.928</span></div>
-        </div>
-        <div class="card-links">
-          <a href="https://github.com/DevDharmik/Pitwall-intelligence">Code ↗</a>
-        </div>
-      </div>
-
-      <div class="card">
-        <span class="card-tag">IEEE ICAI '26 PUBLICATION · IOT ANOMALY DETECTION</span>
-        <h3>Smart Building Energy Anomaly Detection</h3>
-        <p>A consensus anomaly pipeline (Z-score, IQR, Isolation Forest — flagged when 2 of 3 agree) with an LLM layer (Groq Llama 3.3 70B) that turns each flag into a plain-language explanation a facilities manager can act on, not a raw score.</p>
-        <p class="card-detail">Runs across two structurally different datasets — ASHRAE GEPIII's aggregated hourly meters and the University of Sharjah's high-frequency multi-sensor IoT feed — toggled live in the same dashboard. Making the ingestion logic dataset-agnostic rather than hardcoded to one schema was the actual engineering problem here, not the anomaly detection itself.</p>
-        <div class="card-stats">
-          <div><span class="k">Records</span><span class="v">~4.9M</span></div>
-          <div><span class="k">Buildings</span><span class="v">565+</span></div>
-        </div>
-        <div class="card-links">
-          <a href="https://github.com/DevDharmik">Code ↗</a>
-        </div>
-      </div>
-
-      <div class="card">
-        <span class="card-tag">NLP · SENTIMENT ANALYSIS</span>
-        <h3>YouTube Comment Sentiment Analysis</h3>
-        <p>A 2023 undergrad paper claimed 91% F1-score for an SVM sentiment classifier — without saying on what test set, against what baseline, or where it breaks. Rebuilt from scratch to answer that honestly: 4 models running in parallel (3 classical TF-IDF baselines + a RoBERTa transformer fine-tuned on 124M tweets) on live comments pulled from any YouTube video.</p>
-        <p class="card-detail">Classical models trained on movie-review data break on YouTube comments — the dashboard surfaces that domain mismatch instead of hiding it. The transformer wins on accuracy; the classical models still give exact token-level attribution the transformer can't match without approximation.</p>
-        <div class="card-stats">
-          <div><span class="k">Original F1</span><span class="v">91%</span></div>
-          <div><span class="k">Models</span><span class="v">4</span></div>
-        </div>
-        <div class="card-links">
-          <a href="https://github.com/DevDharmik/Sentiment_Analysis">Code ↗</a>
-        </div>
-      </div>
-
-      <div class="card">
-        <span class="card-tag">DATA ENGINEERING · ETL</span>
-        <h3>Spotify ETL Pipeline</h3>
-        <p>End-to-end extraction, transformation, and load of 89K+ Spotify tracks into PostgreSQL via Python, pandas, and SQLAlchemy — built to practice production-style pipeline hygiene: logging, retries, and idempotent loads, not just a one-off notebook run.</p>
-        <div class="card-stats">
-          <div><span class="k">Tracks</span><span class="v">89K+</span></div>
-          <div><span class="k">Stage</span><span class="v">E→T→L</span></div>
-        </div>
-        <div class="card-links">
-          <a href="https://github.com/DevDharmik/Spotify-ETL-Project">Code ↗</a>
-        </div>
-      </div>
-    </div>
-
-    <div class="work-grid" style="grid-template-columns:1fr;">
-      <div class="card">
-        <span class="card-tag">DASHBOARD · PUBLIC DATA</span>
-        <h3>World Bank Development Indicators Analysis</h3>
-        <p>An interactive dashboard for exploring global development indicators — built to make macro-level datasets legible at a glance for a non-technical reader, rather than buried in a spreadsheet.</p>
-        <div class="card-links">
-          <a href="https://github.com/DevDharmik/World-Bank-Development-Indicators-Analysis">Code ↗</a>
-        </div>
-      </div>
+  <section id="sb" data-focus="sb">
+    <div class="panel">
+      <p class="term"><b>thought</b> Which sensor alarms are real?<br><b>action</b> consensus(z_score, iqr, isolation_forest)<br><b>result</b> 4.9M records, 565+ buildings</p>
+      <h2>Smart-building anomalies</h2>
+      <p>Group project. Three detectors vote on every reading and only consensus flags count. An LLM layer (Llama 3.3 70B via Groq) then explains each flag in plain language.</p>
+      <ul class="res"><li>Isolation Forest</li><li>Z-score and IQR</li><li>LLM explanations</li></ul>
+      <p class="links"><a href="https://github.com/DevDharmik/Smart-Building-Anomaly-Detection" rel="noopener">Code</a></p>
     </div>
   </section>
 
-  <section id="stack">
-    <div class="sec-head"><span class="sec-tag">02</span><h2 class="sec-title">Stack</h2></div>
-    <p class="sec-desc">The tools behind the work above.</p>
-    <div class="stack">
-      <div class="stack-col">
-        <h4>Languages &amp; Querying</h4>
-        <ul>
-          <li>Python <span>primary</span></li>
-          <li>SQL <span>querying</span></li>
-        </ul>
-      </div>
-      <div class="stack-col">
-        <h4>Analysis &amp; Modeling</h4>
-        <ul>
-          <li>Scikit-learn <span>classical ML</span></li>
-          <li>TensorFlow / Keras <span>deep learning</span></li>
-          <li>SHAP <span>explainability</span></li>
-        </ul>
-      </div>
-      <div class="stack-col">
-        <h4>Backend, BI &amp; Delivery</h4>
-        <ul>
-          <li>Power BI <span>reporting</span></li>
-          <li>Tableau <span>dashboards</span></li>
-          <li>Streamlit <span>internal tools</span></li>
-          <li>REST APIs <span>serving (FastAPI)</span></li>
-          <li>Docker <span>containers</span></li>
-        </ul>
-      </div>
+  <section id="nlp" data-focus="nlp">
+    <div class="panel">
+      <p class="term"><b>thought</b> Do modern models beat my undergraduate paper?<br><b>action</b> compare(baseline, modern_models)<br><b>result</b> 91% F1 baseline</p>
+      <h2>YouTube comment sentiment</h2>
+      <p>I’m rebuilding my undergraduate sentiment-analysis paper with current models, starting from a 91% F1 baseline.</p>
+      <p class="links"><a href="https://github.com/DevDharmik/Sentiment_Analysis" rel="noopener">Code</a></p>
     </div>
   </section>
 
-  <section id="experience">
-    <div class="sec-head"><span class="sec-tag">03</span><h2 class="sec-title">Experience &amp; Education</h2></div>
-    <p class="sec-desc">The academic track behind the work above.</p>
-
-    <div class="edu-cert-grid" style="margin-top:0;">
-      <div class="edu-cert-col">
-        <h4>Education</h4>
-        <div class="edu-item">
-          <div class="deg">M.Sc. Data Science</div>
-          <div class="inst">University of Europe for Applied Sciences (UE), Potsdam · Mar 2025 – Feb 2027 (expected)</div>
-        </div>
-        <div class="edu-item">
-          <div class="deg">B.E., Computer Engineering (Hons. Data Science)</div>
-          <div class="inst">University of Mumbai</div>
-        </div>
-      </div>
-      <div class="edu-cert-col">
-        <h4>Certifications &amp; Programs</h4>
-        <div class="cert-item"><span>McKinsey Forward Program</span><span class="badge">Complete</span></div>
-        <div class="cert-item"><span>Google Analytics 4 (GA4)</span><span class="badge">Complete</span></div>
-        <div class="cert-item"><span>Forage Job Simulation — BCG X</span><span class="badge">Complete</span></div>
-        <div class="cert-item"><span>Forage Job Simulation — Accenture</span><span class="badge">Complete</span></div>
-        <div class="cert-item"><span>Forage Job Simulation — Tata Group</span><span class="badge">Complete</span></div>
-      </div>
+  <section id="etl" data-focus="etl">
+    <div class="panel">
+      <p class="term"><b>thought</b> Can raw data be made queryable?<br><b>action</b> extract, transform, load(postgresql)<br><b>result</b> 89K+ Spotify tracks</p>
+      <h2>Pipelines and dashboards</h2>
+      <p>A Spotify ETL pipeline (Python, pandas, SQLAlchemy into PostgreSQL) and a dashboard over World Bank development indicators.</p>
+      <p class="links"><a href="https://github.com/DevDharmik" rel="noopener">GitHub profile</a></p>
     </div>
   </section>
 
-  <section id="about" class="about">
-    <div>
-      <p><strong>Currently:</strong> M.Sc. Data Science candidate at the University of Europe for Applied Sciences (UE Potsdam), building on a Computer Engineering foundation from Mumbai.</p>
-      <p>My work keeps returning to the same question — does this hold up outside the notebook, in front of someone who isn't a data person? That's shaped a habit of pairing every model with a way to explain it: a dashboard, a SHAP chart, or an LLM translating an anomaly score into plain language.</p>
-    </div>
-    <div>
-      <p>Graduating in February 2027 and seeking full-time Data Science, Applied ML, or Analytics Engineering roles starting March 2027 — based in Berlin and open to relocation across Germany and Europe (zero employer visa sponsorship required in Germany).</p>
-      <p class="aside">Currently learning German (A2) alongside the above.</p>
+  <section id="path" data-focus="core">
+    <div class="panel">
+      <p class="term"><b>thought</b> Where does this come from?<br><b>action</b> trace(background)<br><b>result</b> Mumbai to Berlin</p>
+      <h2>Path so far</h2>
+      <ul class="path">
+        <li><b>M.Sc. Data Science</b><span>UE Applied Sciences, Potsdam. March 2025 to February 2027</span></li>
+        <li><b>B.E. Computer Engineering</b><span>University of Mumbai, Honours in Data Science. 2020 to 2024</span></li>
+        <li><b>Courier at Closer Go</b><span>Berlin, alongside my studies. Learning German (A1).</span></li>
+      </ul>
     </div>
   </section>
 
-  <footer id="contact">
-    <h2>Let's talk data.</h2>
-    <div class="contact-links">
-      <a href="mailto:dharmikchampaneri@gmail.com">Email</a>
-      <a href="https://www.linkedin.com/in/dharmikchampaneri/">LinkedIn</a>
-      <a href="https://github.com/DevDharmik">GitHub</a>
+  <section id="contact" data-focus="all">
+    <div class="panel">
+      <p class="term"><b>thought</b> How can I reach him?<br><b>action</b> return(contact)<br><b>result</b> email, GitHub, CV</p>
+      <h2>Ready for the next dataset</h2>
+      <p>I’m looking for a Werkstudent or junior role in data analytics, BI or machine learning in Germany.</p>
+      <a class="btn p" href="mailto:dharmikchampaneri@gmail.com">dharmikchampaneri@gmail.com</a>
+      <a class="btn" href="https://github.com/DevDharmik" rel="noopener">GitHub</a>
+      <a class="btn" href="cv.pdf" download>Download CV</a>
     </div>
-    <div class="foot-meta">
-      <span>© 2026 Dharmik Champaneri — Berlin, DE</span>
-      <span>Built with Python, stubbornness, and one too many R² checks</span>
-    </div>
-  </footer>
-
+  </section>
 </main>
 
 <script>
-  // ---- Mobile nav toggle ----
-  const toggle = document.getElementById('nav-toggle');
-  const links = document.getElementById('nav-links');
-  toggle.addEventListener('click', () => {
-    const open = links.classList.toggle('open');
-    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-  });
-  links.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
-    links.classList.remove('open');
-    toggle.setAttribute('aria-expanded', 'false');
-  }));
+(function(){
+var reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+var C={f1:'#ff4d63',sb:'#3fc1b9',nlp:'#f5b942',etl:'#9b8cff',core:'#e8edf1'};
 
-  // ---- Telemetry data-stream background ----
-  const canvas = document.getElementById('bg-canvas');
-  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* ---------- project graph ---------- */
+var N=[['me','Dharmik','core',14],['py','Python','core',9],['pd','pandas','core',7],['sql','SQL','core',7],['sk','scikit-learn','core',7],
+['pit','PitWall Intelligence','f1',11],['gbr','Gradient boosting','f1',7],['shap','SHAP','f1',7],['bvi','BVI score','f1',7],['st','Streamlit','f1',7],
+['sb','Smart-building anomalies','sb',11],['iso','Isolation Forest','sb',7],['z','Z-score and IQR','sb',7],['llm','LLM explanations','sb',7],
+['yt','YouTube sentiment','nlp',11],['nm','Modern NLP models','nlp',7],['bl','91% F1 baseline','nlp',7],
+['sp','Spotify ETL','etl',11],['pg','PostgreSQL','etl',7],['sa','SQLAlchemy','etl',7],['wb','World Bank dashboard','etl',9]]
+.map(function(a){return{id:a[0],label:a[1],g:a[2],r:a[3],x:0,y:0,vx:0,vy:0,a:.25}});
+var byId={};N.forEach(function(n){byId[n.id]=n});
+var L=[['me','pit'],['me','sb'],['me','yt'],['me','sp'],['me','wb'],['me','py'],['pit','gbr'],['pit','shap'],['pit','bvi'],['pit','st'],
+['sb','iso'],['sb','z'],['sb','llm'],['yt','nm'],['yt','bl'],['sp','pg'],['sp','sa'],['wb','sql'],['py','pit'],['py','sb'],['py','yt'],['py','sp'],
+['pd','sp'],['pd','pit'],['sk','gbr'],['sk','iso'],['sql','pg']].map(function(l){return[byId[l[0]],byId[l[1]]]});
 
-  if (!prefersReducedMotion && window.THREE) {
-    const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 1000);
-    camera.position.z = 40;
+var cv=document.getElementById('graph'),cx=cv.getContext('2d'),W,H,dpr,focus='none';
+function size(){dpr=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0)}
+size();
+function centre(){return W>820?{x:W*.68,y:H*.52}:{x:W*.5,y:H*.5}}
+(function seed(){var c=centre();N.forEach(function(n,i){var t=i*2.4;n.x=c.x+Math.cos(t)*(60+i*10);n.y=c.y+Math.sin(t)*(60+i*10)})})();
+function tick(){
+ var c=centre(),i,j,a,b,dx,dy,d,f;
+ for(i=0;i<N.length;i++)for(j=i+1;j<N.length;j++){a=N[i];b=N[j];dx=a.x-b.x;dy=a.y-b.y;d=dx*dx+dy*dy+.01;f=2600/d;d=Math.sqrt(d);dx/=d;dy/=d;a.vx+=dx*f;a.vy+=dy*f;b.vx-=dx*f;b.vy-=dy*f}
+ L.forEach(function(l){var a=l[0],b=l[1],dx=b.x-a.x,dy=b.y-a.y,d=Math.sqrt(dx*dx+dy*dy)||1,f=(d-95)*.02;dx/=d;dy/=d;a.vx+=dx*f;a.vy+=dy*f;b.vx-=dx*f;b.vy-=dy*f});
+ N.forEach(function(n){n.vx+=(c.x-n.x)*.004;n.vy+=(c.y-n.y)*.004;n.vx*=.82;n.vy*=.82;n.x+=n.vx;n.y+=n.vy;
+  var t=(focus==='all'||n.id==='me'||n.g===focus)?1:.18;if(focus==='none')t=.3;n.a+=(t-n.a)*.08})}
+function draw(){
+ cx.clearRect(0,0,W,H);
+ L.forEach(function(l){var a=l[0],b=l[1],o=Math.min(a.a,b.a)*.5;cx.strokeStyle='rgba(155,172,186,'+o+')';cx.lineWidth=1;cx.beginPath();cx.moveTo(a.x,a.y);cx.lineTo(b.x,b.y);cx.stroke()});
+ N.forEach(function(n){cx.globalAlpha=n.a;cx.fillStyle=C[n.g];cx.shadowColor=C[n.g];cx.shadowBlur=n.a>.6?18:0;cx.beginPath();cx.arc(n.x,n.y,n.r*(n.a>.6?1:.75),0,6.283);cx.fill();cx.shadowBlur=0;
+  if(n.a>.6||n.r>10){cx.font=(n.r>10?'600 14px ':'12px ')+'IBM Plex Sans, Arial, sans-serif';cx.fillStyle='#e8edf1';cx.fillText(n.label,n.x+n.r+6,n.y+4)}});
+ cx.globalAlpha=1}
+function loop(){tick();draw();requestAnimationFrame(loop)}
+if(reduce){for(var k=0;k<400;k++)tick();focus='all';N.forEach(function(n){n.a=1});draw()}else{loop()}
+addEventListener('resize',function(){size();if(reduce)draw()});
 
-    const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-    renderer.setSize(window.innerWidth, window.innerHeight);
+/* ---------- scroll sections + dots ---------- */
+var secs=[].slice.call(document.querySelectorAll('section')),dots=document.getElementById('dots');
+secs.forEach(function(s,i){var a=document.createElement('a');a.href='#'+s.id;a.title=s.id;dots.appendChild(a)});
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){focus=e.target.dataset.focus;
+ [].forEach.call(dots.children,function(d,i){d.className=secs[i]===e.target?'on':''});
+ if(reduce){N.forEach(function(n){n.a=(focus==='all'||n.id==='me'||n.g===focus)?1:.18});draw()}}})},{threshold:.55});
+secs.forEach(function(s){io.observe(s)});
 
-    // Particle field representing scattered data points
-    const count = 260;
-    const positions = new Float32Array(count * 3);
-    for (let i = 0; i < count; i++) {
-      positions[i * 3] = (Math.random() - 0.5) * 120;
-      positions[i * 3 + 1] = (Math.random() - 0.5) * 80;
-      positions[i * 3 + 2] = (Math.random() - 0.5) * 60 - 20;
-    }
-    const geo = new THREE.BufferGeometry();
-    geo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
-    const mat = new THREE.PointsMaterial({ color: 0xf2b134, size: 0.55, transparent: true, opacity: 0.55 });
-    const points = new THREE.Points(geo, mat);
-    scene.add(points);
-
-    // A single connecting "telemetry trace" line sweeping through the field
-    const traceCount = 40;
-    const tracePositions = new Float32Array(traceCount * 3);
-    for (let i = 0; i < traceCount; i++) {
-      const t = i / traceCount;
-      tracePositions[i * 3] = (t - 0.5) * 140;
-      tracePositions[i * 3 + 1] = Math.sin(t * Math.PI * 3) * 14;
-      tracePositions[i * 3 + 2] = -10;
-    }
-    const traceGeo = new THREE.BufferGeometry();
-    traceGeo.setAttribute('position', new THREE.BufferAttribute(tracePositions, 3));
-    const traceMat = new THREE.LineBasicMaterial({ color: 0x3ddc97, transparent: true, opacity: 0.35 });
-    const traceLine = new THREE.Line(traceGeo, traceMat);
-    scene.add(traceLine);
-
-    let mouseX = 0, mouseY = 0;
-    window.addEventListener('mousemove', (e) => {
-      mouseX = (e.clientX / window.innerWidth - 0.5) * 6;
-      mouseY = (e.clientY / window.innerHeight - 0.5) * 6;
-    });
-
-    const clock = new THREE.Clock();
-    function animate() {
-      requestAnimationFrame(animate);
-      const t = clock.getElapsedTime();
-      points.rotation.y = t * 0.015;
-      points.rotation.x = t * 0.008;
-      traceLine.rotation.y = Math.sin(t * 0.1) * 0.1;
-      camera.position.x += (mouseX - camera.position.x) * 0.02;
-      camera.position.y += (-mouseY - camera.position.y) * 0.02;
-      camera.lookAt(scene.position);
-      renderer.render(scene, camera);
-    }
-    animate();
-
-    window.addEventListener('resize', () => {
-      camera.aspect = window.innerWidth / window.innerHeight;
-      camera.updateProjectionMatrix();
-      renderer.setSize(window.innerWidth, window.innerHeight);
-    });
-  } else {
-    canvas.style.display = 'none';
-  }
+/* ---------- dot-matrix portrait ---------- */
+var pc=document.getElementById('portrait'),px=pc.getContext('2d'),P=[],mx=-999,my=-999,PW,PH;
+function fit(){var r=pc.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);PW=r.width;PH=r.height;pc.width=PW*d;pc.height=PH*d;px.setTransform(d,0,0,d,0,0)}
+fit();
+function build(src){
+ var o=document.createElement('canvas'),w=130,h=Math.round(130*PH/PW);o.width=w;o.height=h;var ox=o.getContext('2d');
+ src(ox,w,h);var d;try{d=ox.getImageData(0,0,w,h).data}catch(e){return false}
+ var pts=[];for(var y=0;y<h;y++)for(var x=0;x<w;x++){var i=(y*w+x)*4,lum=.3*d[i]+.59*d[i+1]+.11*d[i+2];
+  if(d[i+3]>128&&lum<135&&Math.random()<.9)pts.push({hx:x/w*PW,hy:y/h*PH,x:Math.random()*PW,y:Math.random()*PH,vx:0,vy:0})}
+ if(pts.length<150)return false;P=pts;return true}
+function fallback(){build(function(c,w,h){c.fillStyle='#fff';c.fillRect(0,0,w,h);c.fillStyle='#000';c.font='800 '+Math.round(w*.62)+'px Arial, sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillText('DC',w/2,h/2)})}
+var img=new Image();
+img.onload=function(){if(!build(function(c,w,h){var s=Math.max(w/img.width,h/img.height);c.fillStyle='#fff';c.fillRect(0,0,w,h);c.drawImage(img,(w-img.width*s)/2,(h-img.height*s)/2,img.width*s,img.height*s)}))fallback()};
+img.onerror=fallback;img.src='profile.jpg';
+pc.addEventListener('pointermove',function(e){var r=pc.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top});
+pc.addEventListener('pointerleave',function(){mx=my=-999});
+function pframe(){px.clearRect(0,0,PW,PH);px.fillStyle='#3fc1b9';
+ for(var i=0;i<P.length;i++){var p=P[i],dx=p.x-mx,dy=p.y-my,d=dx*dx+dy*dy;
+  if(d<5000&&!reduce){var f=(5000-d)/5000*2.2,m=Math.sqrt(d)||1;p.vx+=dx/m*f;p.vy+=dy/m*f}
+  p.vx+=(p.hx-p.x)*.05;p.vy+=(p.hy-p.y)*.05;p.vx*=.82;p.vy*=.82;p.x+=p.vx;p.y+=p.vy;px.fillRect(p.x,p.y,2,2)}
+ requestAnimationFrame(pframe)}
+pframe();
+addEventListener('resize',function(){fit();if(img.naturalWidth){img.onload()}else{fallback()}});
+})();
 </script>
-
 </body>
 </html>

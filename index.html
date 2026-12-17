@@ -199,7 +199,7 @@ function build(src){
 function fallback(){build(function(c,w,h){c.fillStyle='#fff';c.fillRect(0,0,w,h);c.fillStyle='#000';c.font='800 '+Math.round(w*.62)+'px Arial, sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillText('DC',w/2,h/2)})}
 var img=new Image();
 img.onload=function(){if(!build(function(c,w,h){var s=Math.max(w/img.width,h/img.height);c.fillStyle='#fff';c.fillRect(0,0,w,h);c.drawImage(img,(w-img.width*s)/2,(h-img.height*s)/2,img.width*s,img.height*s)}))fallback()};
-img.onerror=fallback;img.src='profile.jpg';
+img.onerror=fallback;img.src='profile.jpeg';
 pc.addEventListener('pointermove',function(e){var r=pc.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top});
 pc.addEventListener('pointerleave',function(){mx=my=-999});
 function pframe(){px.clearRect(0,0,PW,PH);px.fillStyle='#3fc1b9';

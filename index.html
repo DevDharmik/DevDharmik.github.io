@@ -42,9 +42,25 @@ h2{font-size:clamp(28px,3.4vw,38px);font-weight:800;letter-spacing:-.02em;margin
 .btn{display:inline-block;padding:11px 18px;border-radius:8px;text-decoration:none;font-weight:500;border:2px solid var(--ink);margin:6px 8px 0 0}
 .btn.p{background:var(--ink);color:var(--bg)}
 .btn:hover{border-color:var(--red)}
-#face{justify-content:space-between;gap:4vw}
-#face .intro{max-width:520px}
-#face .intro p{color:var(--muted);max-width:46ch;margin:18px 0 0}
+#face{justify-content:space-between;gap:4vw;position:relative}
+#face .intro{max-width:640px;background:rgba(4,9,17,.82);border:1px solid var(--line);border-radius:28px;padding:clamp(28px,4vw,52px);backdrop-filter:blur(10px)}
+.eyebrow{font:500 14px var(--body);letter-spacing:.28em;text-transform:uppercase;color:#5fb4e6;margin:0 0 6px}
+#face .intro h1{font-size:clamp(44px,6.4vw,84px)}
+.role{font:600 clamp(19px,2.2vw,26px) var(--head);margin:18px 0 14px;background:linear-gradient(90deg,#9fe7ff,#b9a8ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+#face .intro p.pitch{color:var(--muted);max-width:52ch;margin:0 0 26px;font-size:17px}
+.hero-cta{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.btn-grad{display:inline-flex;align-items:center;gap:10px;padding:14px 24px;border-radius:99px;font-weight:600;text-decoration:none;color:#06101a;background:linear-gradient(90deg,#3fc1b9,#9b8cff);box-shadow:0 8px 28px rgba(95,180,230,.28)}
+.btn-grad:hover{filter:brightness(1.08)}
+.btn-ghost{display:inline-flex;align-items:center;gap:8px;padding:13px 22px;border-radius:99px;font-weight:600;text-decoration:none;border:1.5px solid var(--line)}
+.btn-ghost:hover{border-color:var(--ink)}
+.ico{width:46px;height:46px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;color:var(--muted);text-decoration:none}
+.ico:hover{color:var(--ink)}
+.ico svg{width:22px;height:22px;fill:currentColor}
+.scrollcue{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);text-align:center;font:500 12px var(--body);letter-spacing:.32em;text-transform:uppercase;color:var(--muted);text-decoration:none}
+.scrollcue span{display:block;font-size:18px;letter-spacing:0;margin-top:4px}
+.dots a{position:relative}
+.dots a b{position:absolute;right:22px;top:50%;transform:translateY(-50%);white-space:nowrap;font:600 14px var(--body);color:var(--ink);opacity:0;transition:opacity .2s}
+.dots a.on b{opacity:1}
 #portrait{width:min(46vw,560px);aspect-ratio:720/781;height:auto;flex:none}
 .cue{margin-top:28px;font:400 13px var(--mono);color:var(--muted)}
 .path{list-style:none;margin:0 0 14px;padding:0 0 0 18px;border-left:2px solid var(--line)}
@@ -55,6 +71,7 @@ h2{font-size:clamp(28px,3.4vw,38px);font-weight:800;letter-spacing:-.02em;margin
  #portrait{width:78vw;align-self:center}
  nav.top .links{display:none}
  .dots{display:none}
+ .scrollcue{display:none}
  .panel{max-width:100%}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
@@ -66,16 +83,24 @@ h2{font-size:clamp(28px,3.4vw,38px);font-weight:800;letter-spacing:-.02em;margin
   <a class="name" href="#face">Dharmik Champaneri</a>
   <div class="links"><a href="#f1">Projects</a><a href="#path">About</a><a href="#contact">Contact</a><a href="cv.pdf" download>CV</a></div>
 </nav>
-<div class="dots" id="dots" aria-hidden="true"></div>
+<div class="dots" id="dots"></div>
 
 <main>
   <section id="face" data-focus="none">
     <div class="intro">
+      <p class="eyebrow">Hello, I’m</p>
       <h1>Dharmik Champaneri</h1>
-      <p>Data scientist in Berlin, available full-time from March 2027. I build models that show their work: what drives a prediction, and why a sensor reading was flagged.</p>
-      <p class="cue">Scroll to follow the projects</p>
+      <p class="role">Data Scientist · ML · Analytics</p>
+      <p class="pitch">Berlin-based, finishing an M.Sc. in Data Science and available full-time from March 2027. I build models that show their work: what drives a prediction, and why a sensor reading was flagged.</p>
+      <div class="hero-cta">
+        <a class="btn-grad" href="#f1">See projects <span aria-hidden="true">↓</span></a>
+        <a class="btn-ghost" href="cv.pdf" download>Download CV</a>
+        <a class="ico" href="https://github.com/DevDharmik" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24"><path d="M12 .5C5.7.5.5 5.7.5 12c0 5.1 3.3 9.4 7.9 10.9.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.7.8 1.2 1.9 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.2c0 .3.2.7.8.6A11.5 11.5 0 0 0 23.5 12C23.5 5.7 18.3.5 12 .5z"/></svg></a>
+        <a class="ico" href="mailto:dharmikchampaneri@gmail.com" aria-label="Email"><svg viewBox="0 0 24 24"><path d="M2 5h20v14H2V5zm2 2v.5l8 5.5 8-5.5V7H4zm16 3.9-8 5.5-8-5.5V17h16v-6.1z"/></svg></a>
+      </div>
     </div>
     <canvas id="portrait" role="img" aria-label="Dot-matrix portrait of Dharmik"></canvas>
+    <a class="scrollcue" href="#f1">Scroll to follow the projects<span aria-hidden="true">↓</span></a>
   </section>
 
   <section id="f1" data-focus="f1">
@@ -180,7 +205,8 @@ addEventListener('resize',function(){size();if(reduce)draw()});
 
 /* ---------- scroll sections + dots ---------- */
 var secs=[].slice.call(document.querySelectorAll('section')),dots=document.getElementById('dots');
-secs.forEach(function(s,i){var a=document.createElement('a');a.href='#'+s.id;a.title=s.id;dots.appendChild(a)});
+var LB={face:'Face',f1:'PitWall',sb:'Smart building',nlp:'Sentiment',etl:'Pipelines',path:'Path',contact:'Contact'};
+secs.forEach(function(s){var a=document.createElement('a');a.href='#'+s.id;a.innerHTML='<b>'+(LB[s.id]||s.id)+'</b>';dots.appendChild(a)});
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){focus=e.target.dataset.focus;
  [].forEach.call(dots.children,function(d,i){d.className=secs[i]===e.target?'on':''});
  if(reduce){N.forEach(function(n){n.a=(focus==='all'||n.id==='me'||n.g===focus)?1:.18});draw()}}})},{threshold:.55});

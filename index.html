@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Dharmik Champaneri | Data Scientist, ML &amp; Analytics | Berlin</title>
+<title>Dharmik Champaneri | Data Scientist, ML & Analytics | Berlin</title>
 <meta name="description" content="Data scientist in Berlin (M.Sc. completes February 2027). F1 performance modelling, smart-building anomaly detection, NLP and data pipelines. Available for full-time roles from 1 March 2027.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=IBM+Plex+Sans:wght@400;500&family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#0d141b;--panel:rgba(18,27,37,.86);--ink:#e8edf1;--muted:#9bacba;--line:#2a3846;
---red:#ff4d63;--teal:#3fc1b9;--amber:#f5b942;--violet:#9b8cff;
+--red:#ff4d63;--teal:#3fc1b9;--amber:#f5b942;--violet:#9b8cff;--cyan:#5fe3ff;
 --head:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;--body:"IBM Plex Sans","Helvetica Neue",Arial,sans-serif;--mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;color-scheme:dark}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -39,6 +39,7 @@ h2{font-size:clamp(28px,3.4vw,38px);font-weight:800;letter-spacing:-.02em;margin
 .res{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 16px;padding:0;list-style:none}
 .res li{border:1px solid var(--line);border-radius:99px;padding:3px 12px;font-size:14px;color:var(--muted)}
 .links a{margin-right:18px;font-weight:500;text-decoration-color:var(--red);text-underline-offset:4px}
+.meta{font:400 13.5px/1.6 var(--mono);color:var(--muted);margin:0 0 14px}
 .btn{display:inline-block;padding:11px 18px;border-radius:8px;text-decoration:none;font-weight:500;border:2px solid var(--ink);margin:6px 8px 0 0}
 .btn.p{background:var(--ink);color:var(--bg)}
 .btn:hover{border-color:var(--red)}
@@ -92,7 +93,7 @@ h2{font-size:clamp(28px,3.4vw,38px);font-weight:800;letter-spacing:-.02em;margin
 <canvas id="graph" aria-hidden="true"></canvas>
 <nav class="top">
   <a class="name" href="#face">Dharmik Champaneri</a>
-  <div class="links"><a href="#f1">Projects</a><a href="#path">About</a><a href="#contact">Contact</a><a href="cv.pdf" download>CV</a></div>
+  <div class="links"><a href="#f1">Projects</a><a href="#pub">Publications</a><a href="#path">About</a><a href="#contact">Contact</a><a href="cv.pdf" download>CV</a></div>
 </nav>
 <div class="dots" id="dots"></div>
 
@@ -145,7 +146,7 @@ h2{font-size:clamp(28px,3.4vw,38px);font-weight:800;letter-spacing:-.02em;margin
       <h2>Smart-building anomalies</h2>
       <p>Group project. Three detectors vote on every reading and only consensus flags count. An LLM layer (Llama 3.3 70B via Groq) then explains each flag in plain language.</p>
       <ul class="res"><li>Isolation Forest</li><li>Z-score and IQR</li><li>LLM explanations</li></ul>
-      <p class="links"><a href="https://github.com/DevDharmik/Smart-Building-Anomaly-Detection" rel="noopener">Code</a></p>
+      <p class="links"><a href="https://github.com/DevDharmik/Smart-Building-Anomaly-Detection" rel="noopener">Code</a><a href="#pub">IEEE paper</a></p>
     </div>
   </section>
 
@@ -164,6 +165,17 @@ h2{font-size:clamp(28px,3.4vw,38px);font-weight:800;letter-spacing:-.02em;margin
       <h2>Pipelines and dashboards</h2>
       <p>A Spotify ETL pipeline (Python, pandas, SQLAlchemy into PostgreSQL) and a dashboard over World Bank development indicators.</p>
       <p class="links"><a href="https://github.com/DevDharmik" rel="noopener">GitHub profile</a></p>
+    </div>
+  </section>
+
+  <section id="pub" data-focus="pub">
+    <div class="panel">
+      <p class="term"><b>thought</b> Do anomaly detectors transfer across scales?<br><b>action</b> benchmark(ashrae_gepiii, sharjah_iot)<br><b>result</b> IEEE ICAI 2026, pp. 865–870</p>
+      <h2>Cross-Dataset Consensus Anomaly Detection in Smart Building Energy and Environmental Sensor Streams</h2>
+      <p class="meta">Dharmik Champaneri, Shan Faiz · IEEE ICAI 2026 (Varna, Bulgaria) · Dec 2026</p>
+      <p>Evaluates Z-score, IQR, and Isolation Forest across ASHRAE GEPIII and the Sharjah 2024 IoT dataset with an LSTM Autoencoder, SHAP, and LLM explanations. Documents a granularity shift in Isolation Forest (9.00% dataset-wide to 0.18% single-building) and 16.91% IQR flagging on Sharjah motion events.</p>
+      <ul class="res"><li>IEEE Xplore</li><li>DOI: 10.1109/ICAI71882.2026.11821735</li></ul>
+      <p class="links"><a href="https://ieeexplore.ieee.org/document/11821735" rel="noopener">IEEE Xplore</a><a href="https://doi.org/10.1109/ICAI71882.2026.11821735" rel="noopener">DOI link</a></p>
     </div>
   </section>
 
@@ -194,19 +206,20 @@ h2{font-size:clamp(28px,3.4vw,38px);font-weight:800;letter-spacing:-.02em;margin
 <script>
 (function(){
 var reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
-var C={f1:'#ff4d63',sb:'#3fc1b9',nlp:'#f5b942',etl:'#9b8cff',core:'#e8edf1'};
+var C={f1:'#ff4d63',sb:'#3fc1b9',nlp:'#f5b942',etl:'#9b8cff',pub:'#5fe3ff',core:'#e8edf1'};
 
 /* ---------- project graph ---------- */
 var N=[['me','Dharmik','core',14],['py','Python','core',9],['pd','pandas','core',7],['sql','SQL','core',7],['sk','scikit-learn','core',7],
 ['pit','PitWall Intelligence','f1',11],['gbr','Gradient boosting','f1',7],['shap','SHAP','f1',7],['bvi','BVI score','f1',7],['st','Streamlit','f1',7],
 ['sb','Smart-building anomalies','sb',11],['iso','Isolation Forest','sb',7],['z','Z-score and IQR','sb',7],['llm','LLM explanations','sb',7],
 ['yt','YouTube sentiment','nlp',11],['nm','Modern NLP models','nlp',7],['bl','91% F1 baseline','nlp',7],
-['sp','Spotify ETL','etl',11],['pg','PostgreSQL','etl',7],['sa','SQLAlchemy','etl',7],['wb','World Bank dashboard','etl',9]]
+['sp','Spotify ETL','etl',11],['pg','PostgreSQL','etl',7],['sa','SQLAlchemy','etl',7],['wb','World Bank dashboard','etl',9],
+['ieee','IEEE ICAI 2026','pub',11],['lstm','LSTM Autoencoder','pub',7],['doi','11821735','pub',7]]
 .map(function(a){return{id:a[0],label:a[1],g:a[2],r:a[3],x:0,y:0,vx:0,vy:0,a:.25}});
 var byId={};N.forEach(function(n){byId[n.id]=n});
-var L=[['me','pit'],['me','sb'],['me','yt'],['me','sp'],['me','wb'],['me','py'],['pit','gbr'],['pit','shap'],['pit','bvi'],['pit','st'],
-['sb','iso'],['sb','z'],['sb','llm'],['yt','nm'],['yt','bl'],['sp','pg'],['sp','sa'],['wb','sql'],['py','pit'],['py','sb'],['py','yt'],['py','sp'],
-['pd','sp'],['pd','pit'],['sk','gbr'],['sk','iso'],['sql','pg']].map(function(l){return[byId[l[0]],byId[l[1]]]});
+var L=[['me','pit'],['me','sb'],['me','yt'],['me','sp'],['me','wb'],['me','ieee'],['me','py'],['pit','gbr'],['pit','shap'],['pit','bvi'],['pit','st'],
+['sb','iso'],['sb','z'],['sb','llm'],['sb','ieee'],['yt','nm'],['yt','bl'],['sp','pg'],['sp','sa'],['wb','sql'],['py','pit'],['py','sb'],['py','yt'],['py','sp'],
+['pd','sp'],['pd','pit'],['sk','gbr'],['sk','iso'],['sql','pg'],['ieee','lstm'],['ieee','doi'],['ieee','shap'],['ieee','llm']].map(function(l){return[byId[l[0]],byId[l[1]]]});
 
 var cv=document.getElementById('graph'),cx=cv.getContext('2d'),W,H,dpr,focus='none';
 function size(){dpr=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0)}
@@ -231,7 +244,7 @@ addEventListener('resize',function(){size();if(reduce)draw()});
 
 /* ---------- scroll sections + dots ---------- */
 var secs=[].slice.call(document.querySelectorAll('section')),dots=document.getElementById('dots');
-var LB={face:'Face',eye:'Eye',f1:'PitWall',sb:'Smart building',nlp:'Sentiment',etl:'Pipelines',path:'Path',contact:'Contact'};
+var LB={face:'Face',eye:'Eye',f1:'PitWall',sb:'Smart building',nlp:'Sentiment',etl:'Pipelines',pub:'Paper',path:'Path',contact:'Contact'};
 secs.forEach(function(s){var a=document.createElement('a');a.href='#'+s.id;a.innerHTML='<b>'+(LB[s.id]||s.id)+'</b>';dots.appendChild(a)});
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){focus=e.target.dataset.focus;
  [].forEach.call(dots.children,function(d,i){d.className=secs[i]===e.target?'on':''});

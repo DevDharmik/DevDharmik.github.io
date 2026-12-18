@@ -1,4 +1,4 @@
-# Dharmik Champaneri: portfolio
+# Dharmik Champaneri: Portfolio
 
 Live site: https://devdharmik.github.io
 

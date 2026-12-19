@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Dharmik Champaneri | Data Scientist, ML & Analytics | Berlin</title>
-<meta name="description" content="Data scientist in Berlin (M.Sc. completes February 2027). F1 performance modelling, smart-building anomaly detection, NLP and data pipelines. Available for full-time roles from 1 March 2027.">
+<title>Dharmik Champaneri | Data Scientist, ML &amp; Analytics | Berlin</title>
+<meta name="description" content="Data scientist in Berlin, IEEE ICAI 2026 author (M.Sc. completes February 2027). F1 performance modelling, smart-building anomaly detection, NLP and data pipelines. Available for full-time roles from 1 March 2027.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=IBM+Plex+Sans:wght@400;500&family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#0d141b;--panel:rgba(18,27,37,.86);--ink:#e8edf1;--muted:#9bacba;--line:#2a3846;
---red:#ff4d63;--teal:#3fc1b9;--amber:#f5b942;--violet:#9b8cff;--cyan:#5fe3ff;
+--red:#ff4d63;--teal:#3fc1b9;--amber:#f5b942;--violet:#9b8cff;
 --head:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;--body:"IBM Plex Sans","Helvetica Neue",Arial,sans-serif;--mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;color-scheme:dark}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -39,7 +39,6 @@ h2{font-size:clamp(28px,3.4vw,38px);font-weight:800;letter-spacing:-.02em;margin
 .res{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 16px;padding:0;list-style:none}
 .res li{border:1px solid var(--line);border-radius:99px;padding:3px 12px;font-size:14px;color:var(--muted)}
 .links a{margin-right:18px;font-weight:500;text-decoration-color:var(--red);text-underline-offset:4px}
-.meta{font:400 13.5px/1.6 var(--mono);color:var(--muted);margin:0 0 14px}
 .btn{display:inline-block;padding:11px 18px;border-radius:8px;text-decoration:none;font-weight:500;border:2px solid var(--ink);margin:6px 8px 0 0}
 .btn.p{background:var(--ink);color:var(--bg)}
 .btn:hover{border-color:var(--red)}
@@ -63,7 +62,7 @@ h2{font-size:clamp(28px,3.4vw,38px);font-weight:800;letter-spacing:-.02em;margin
 .dots a b{position:absolute;right:22px;top:50%;transform:translateY(-50%);white-space:nowrap;font:600 14px var(--body);color:var(--ink);opacity:0;transition:opacity .2s}
 .dots a.on b{opacity:1}
 #eye{position:relative;overflow:hidden}
-#eyecv{position:absolute;right:0;top:0;width:70%;height:100%;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 30%);mask-image:linear-gradient(90deg,transparent 0,#000 30%)}
+#eyecv{position:absolute;inset:0;width:100%;height:100%}
 #eye .panel{position:relative;z-index:2;max-width:660px;background:rgba(4,9,17,.88);border-radius:28px;padding:clamp(24px,3.4vw,44px)}
 #eye h2{font-size:clamp(30px,3.6vw,44px);margin:0 0 14px}
 #eye .panel p.lead{color:var(--muted);font-size:17px;margin:0 0 24px}
@@ -82,7 +81,7 @@ h2{font-size:clamp(28px,3.4vw,38px);font-weight:800;letter-spacing:-.02em;margin
  nav.top .links{display:none}
  .dots{display:none}
  .scrollcue{display:none}
- #eyecv{width:100%;opacity:.35}
+ #eyecv{opacity:.4}
  .stats{grid-template-columns:repeat(2,1fr)}
  .panel{max-width:100%}
 }
@@ -93,7 +92,7 @@ h2{font-size:clamp(28px,3.4vw,38px);font-weight:800;letter-spacing:-.02em;margin
 <canvas id="graph" aria-hidden="true"></canvas>
 <nav class="top">
   <a class="name" href="#face">Dharmik Champaneri</a>
-  <div class="links"><a href="#f1">Projects</a><a href="#pub">Publications</a><a href="#path">About</a><a href="#contact">Contact</a><a href="cv.pdf" download>CV</a></div>
+  <div class="links"><a href="#f1">Projects</a><a href="#path">About</a><a href="#contact">Contact</a><a href="cv.pdf" download>CV</a></div>
 </nav>
 <div class="dots" id="dots"></div>
 
@@ -125,7 +124,7 @@ h2{font-size:clamp(28px,3.4vw,38px);font-weight:800;letter-spacing:-.02em;margin
         <div class="stat"><b>0.976</b><span>PitWall test R²</span></div>
         <div class="stat"><b>0.928</b><span>podium AUC-ROC</span></div>
         <div class="stat"><b>4.9M</b><span>sensor records</span></div>
-        <div class="stat"><b>565+</b><span>buildings</span></div>
+        <div class="stat"><b>IEEE</b><span>ICAI 2026 paper</span></div>
       </div>
     </div>
   </section>
@@ -142,11 +141,12 @@ h2{font-size:clamp(28px,3.4vw,38px);font-weight:800;letter-spacing:-.02em;margin
 
   <section id="sb" data-focus="sb">
     <div class="panel">
-      <p class="term"><b>thought</b> Which sensor alarms are real?<br><b>action</b> consensus(z_score, iqr, isolation_forest)<br><b>result</b> 4.9M records, 565+ buildings</p>
+      <p class="term"><b>thought</b> Which sensor alarms are real?<br><b>action</b> consensus(z_score, iqr, isolation_forest)<br><b>result</b> published, IEEE ICAI 2026</p>
       <h2>Smart-building anomalies</h2>
-      <p>Group project. Three detectors vote on every reading and only consensus flags count. An LLM layer (Llama 3.3 70B via Groq) then explains each flag in plain language.</p>
-      <ul class="res"><li>Isolation Forest</li><li>Z-score and IQR</li><li>LLM explanations</li></ul>
-      <p class="links"><a href="https://github.com/DevDharmik/Smart-Building-Anomaly-Detection" rel="noopener">Code</a><a href="#pub">IEEE paper</a></p>
+      <p>Published at IEEE ICAI 2026 with Prof. Shan Faiz. Z-score, IQR and Isolation Forest vote on every reading across two datasets (ASHRAE GEPIII and Sharjah 2024), and an LLM layer explains each flag in plain language.</p>
+      <p>Key finding: Isolation Forest flags 9.00% of rows dataset-wide but only 0.18% at single-building resolution, without re-tuning.</p>
+      <ul class="res"><li>Isolation Forest</li><li>LSTM autoencoder</li><li>SHAP</li><li>LLM explanations</li></ul>
+      <p class="links"><a href="https://ieeexplore.ieee.org/document/11821735" rel="noopener">Paper on IEEE Xplore</a><a href="https://github.com/DevDharmik/Smart-Building-Anomaly-Detection" rel="noopener">Code</a></p>
     </div>
   </section>
 
@@ -168,23 +168,13 @@ h2{font-size:clamp(28px,3.4vw,38px);font-weight:800;letter-spacing:-.02em;margin
     </div>
   </section>
 
-  <section id="pub" data-focus="pub">
-    <div class="panel">
-      <p class="term"><b>thought</b> Do anomaly detectors transfer across scales?<br><b>action</b> benchmark(ashrae_gepiii, sharjah_iot)<br><b>result</b> IEEE ICAI 2026, pp. 865–870</p>
-      <h2>Cross-Dataset Consensus Anomaly Detection in Smart Building Energy and Environmental Sensor Streams</h2>
-      <p class="meta">Dharmik Champaneri, Shan Faiz · IEEE ICAI 2026 (Varna, Bulgaria) · Dec 2026</p>
-      <p>Evaluates Z-score, IQR, and Isolation Forest across ASHRAE GEPIII and the Sharjah 2024 IoT dataset with an LSTM Autoencoder, SHAP, and LLM explanations. Documents a granularity shift in Isolation Forest (9.00% dataset-wide to 0.18% single-building) and 16.91% IQR flagging on Sharjah motion events.</p>
-      <ul class="res"><li>IEEE Xplore</li><li>DOI: 10.1109/ICAI71882.2026.11821735</li></ul>
-      <p class="links"><a href="https://ieeexplore.ieee.org/document/11821735" rel="noopener">IEEE Xplore</a><a href="https://doi.org/10.1109/ICAI71882.2026.11821735" rel="noopener">DOI link</a></p>
-    </div>
-  </section>
-
   <section id="path" data-focus="core">
     <div class="panel">
       <p class="term"><b>thought</b> Where does this come from?<br><b>action</b> trace(background)<br><b>result</b> Mumbai to Berlin</p>
       <h2>Path so far</h2>
       <ul class="path">
         <li><b>M.Sc. Data Science</b><span>UE Applied Sciences, Potsdam. March 2025 to February 2027</span></li>
+        <li><b>IEEE ICAI 2026 paper</b><span>Champaneri and Faiz, pp. 865 to 870. DOI 10.1109/ICAI71882.2026.11821735</span></li>
         <li><b>B.E. Computer Engineering</b><span>University of Mumbai, Honours in Data Science. 2020 to 2024</span></li>
         <li><b>Courier at Closer Go</b><span>Berlin, alongside my studies. Learning German (A2).</span></li>
       </ul>
@@ -206,20 +196,19 @@ h2{font-size:clamp(28px,3.4vw,38px);font-weight:800;letter-spacing:-.02em;margin
 <script>
 (function(){
 var reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
-var C={f1:'#ff4d63',sb:'#3fc1b9',nlp:'#f5b942',etl:'#9b8cff',pub:'#5fe3ff',core:'#e8edf1'};
+var C={f1:'#ff4d63',sb:'#3fc1b9',nlp:'#f5b942',etl:'#9b8cff',core:'#e8edf1'};
 
 /* ---------- project graph ---------- */
 var N=[['me','Dharmik','core',14],['py','Python','core',9],['pd','pandas','core',7],['sql','SQL','core',7],['sk','scikit-learn','core',7],
 ['pit','PitWall Intelligence','f1',11],['gbr','Gradient boosting','f1',7],['shap','SHAP','f1',7],['bvi','BVI score','f1',7],['st','Streamlit','f1',7],
-['sb','Smart-building anomalies','sb',11],['iso','Isolation Forest','sb',7],['z','Z-score and IQR','sb',7],['llm','LLM explanations','sb',7],
+['sb','Smart-building anomalies','sb',11],['iso','Isolation Forest','sb',7],['z','Z-score and IQR','sb',7],['llm','LLM explanations','sb',7],['ieee','IEEE ICAI 2026','sb',9],
 ['yt','YouTube sentiment','nlp',11],['nm','Modern NLP models','nlp',7],['bl','91% F1 baseline','nlp',7],
-['sp','Spotify ETL','etl',11],['pg','PostgreSQL','etl',7],['sa','SQLAlchemy','etl',7],['wb','World Bank dashboard','etl',9],
-['ieee','IEEE ICAI 2026','pub',11],['lstm','LSTM Autoencoder','pub',7],['doi','11821735','pub',7]]
+['sp','Spotify ETL','etl',11],['pg','PostgreSQL','etl',7],['sa','SQLAlchemy','etl',7],['wb','World Bank dashboard','etl',9]]
 .map(function(a){return{id:a[0],label:a[1],g:a[2],r:a[3],x:0,y:0,vx:0,vy:0,a:.25}});
 var byId={};N.forEach(function(n){byId[n.id]=n});
-var L=[['me','pit'],['me','sb'],['me','yt'],['me','sp'],['me','wb'],['me','ieee'],['me','py'],['pit','gbr'],['pit','shap'],['pit','bvi'],['pit','st'],
+var L=[['me','pit'],['me','sb'],['me','yt'],['me','sp'],['me','wb'],['me','py'],['pit','gbr'],['pit','shap'],['pit','bvi'],['pit','st'],
 ['sb','iso'],['sb','z'],['sb','llm'],['sb','ieee'],['yt','nm'],['yt','bl'],['sp','pg'],['sp','sa'],['wb','sql'],['py','pit'],['py','sb'],['py','yt'],['py','sp'],
-['pd','sp'],['pd','pit'],['sk','gbr'],['sk','iso'],['sql','pg'],['ieee','lstm'],['ieee','doi'],['ieee','shap'],['ieee','llm']].map(function(l){return[byId[l[0]],byId[l[1]]]});
+['pd','sp'],['pd','pit'],['sk','gbr'],['sk','iso'],['sql','pg']].map(function(l){return[byId[l[0]],byId[l[1]]]});
 
 var cv=document.getElementById('graph'),cx=cv.getContext('2d'),W,H,dpr,focus='none';
 function size(){dpr=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0)}
@@ -244,7 +233,7 @@ addEventListener('resize',function(){size();if(reduce)draw()});
 
 /* ---------- scroll sections + dots ---------- */
 var secs=[].slice.call(document.querySelectorAll('section')),dots=document.getElementById('dots');
-var LB={face:'Face',eye:'Eye',f1:'PitWall',sb:'Smart building',nlp:'Sentiment',etl:'Pipelines',pub:'Paper',path:'Path',contact:'Contact'};
+var LB={face:'Face',eye:'Eye',f1:'PitWall',sb:'Smart building',nlp:'Sentiment',etl:'Pipelines',path:'Path',contact:'Contact'};
 secs.forEach(function(s){var a=document.createElement('a');a.href='#'+s.id;a.innerHTML='<b>'+(LB[s.id]||s.id)+'</b>';dots.appendChild(a)});
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){focus=e.target.dataset.focus;
  [].forEach.call(dots.children,function(d,i){d.className=secs[i]===e.target?'on':''});
@@ -286,41 +275,80 @@ function pframe(){px.clearRect(0,0,PW,PH);
  requestAnimationFrame(pframe)}
 pframe();
 addEventListener('resize',function(){fit();if(img.naturalWidth){img.onload()}else{fallback()}});
-/* ---------- eye close-up ---------- */
-var ec=document.getElementById('eyecv'),ex=ec.getContext('2d'),E=[],EW,EH,emx=-999,emy=-999,CB=[304,170,474,298],IR=[.4976,.492,.085],RC={x0:0,y0:0,w:1,h:1},eyeOn=false;
-function efit(){var r=ec.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);EW=r.width;EH=r.height;ec.width=EW*d;ec.height=EH*d;ex.setTransform(d,0,0,d,0,0);
- var rw=EW*.9,rh=rw*128/170;if(rh>EH*.8){rh=EH*.8;rw=rh*170/128}RC={x0:(EW-rw)/2,y0:(EH-rh)/2,w:rw,h:rh}}
-function ebuild(){
- if(!img.naturalWidth)return;efit();
- var gw=72,gh=Math.round(gw*128/170),o=document.createElement('canvas');o.width=gw;o.height=gh;var oc=o.getContext('2d');
- oc.drawImage(img,CB[0],CB[1],CB[2]-CB[0],CB[3]-CB[1],0,0,gw,gh);var d;try{d=oc.getImageData(0,0,gw,gh).data}catch(e){return}
- E=[];var cw=RC.w/gw,ch=RC.h/gh;
- for(var y=0;y<gh;y++)for(var x=0;x<gw;x++){var i=(y*gw+x)*4;if(d[i+3]<60)continue;var nx=(x/gw-.5)*2,ny=(y/gh-.5)*2,dd=Math.sqrt(nx*nx*.9+ny*ny*1.1),va=Math.max(0,Math.min(1,(1.02-dd)/.5));if(va<.03)continue;
-  var hx=RC.x0+(x+.5)*cw,hy=RC.y0+(y+.5)*ch;
-  E.push({hx:hx,hy:hy,x:hx+(Math.random()-.5)*160,y:hy+(Math.random()-.5)*160,vx:0,vy:0,a:va,r:cw*.56,c:'rgb('+Math.min(255,d[i]*1.12|0)+','+Math.min(255,d[i+1]*1.12|0)+','+Math.min(255,d[i+2]*1.12|0)+')'})}}
-var prevOnload=img.onload;
-img.onload=function(){prevOnload&&prevOnload();ebuild()};
-if(img.complete&&img.naturalWidth)ebuild();
-document.getElementById('eye').addEventListener('pointermove',function(e){var r=ec.getBoundingClientRect();emx=e.clientX-r.left;emy=e.clientY-r.top});
-document.getElementById('eye').addEventListener('pointerleave',function(){emx=emy=-999});
-new IntersectionObserver(function(es){eyeOn=es[0].isIntersecting},{threshold:0}).observe(document.getElementById('eye'));
-var et=0;
+/* ---------- eye close-up (procedural, drawn from scratch) ---------- */
+var ec=document.getElementById('eyecv'),ex=ec.getContext('2d'),EW,EH,ED=1,eyeOn=false,emx=-999,emy=-999,et=0,
+ EY={cx:0,cy:0,rx:0,ry:0,ir:0,pr:0},stat=null,irisCells=[],ox=0,oy=0,almond=null;
+function rnd(seed){return function(){seed|=0;seed=seed+0x6D2B79F5|0;var t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function lerp(a,b,t){return a+(b-a)*t}
+function mix(c1,c2,t){return[lerp(c1[0],c2[0],t),lerp(c1[1],c2[1],t),lerp(c1[2],c2[2],t)]}
+function rgba(c,a){return'rgba('+(c[0]|0)+','+(c[1]|0)+','+(c[2]|0)+','+a+')'}
+function halfH(t){return Math.pow(Math.max(0,1-t*t),.85)}
+function eyeBuild(){
+ var r=ec.getBoundingClientRect();if(!r.width)return;ED=Math.min(devicePixelRatio||1,2);EW=r.width;EH=r.height;
+ ec.width=EW*ED;ec.height=EH*ED;ex.setTransform(ED,0,0,ED,0,0);
+ var wide=EW>820;EY.cx=wide?EW*.64:EW*.5;EY.cy=EH*.54;EY.rx=wide?EW*.255:EW*.44;EY.ry=EY.rx*.43;EY.ir=EY.rx*.4;EY.pr=EY.ir*.4;
+ var R=rnd(7),cx=EY.cx,cy=EY.cy,rx=EY.rx,ry=EY.ry;
+ stat=document.createElement('canvas');stat.width=EW*ED;stat.height=EH*ED;var g=stat.getContext('2d');g.setTransform(ED,0,0,ED,0,0);
+ g.fillStyle='#0a101c';g.fillRect(0,0,EW,EH);
+ var tones=[[214,150,98],[226,168,112],[198,128,86],[238,196,150],[170,108,84],[255,226,190]];
+ for(var y=-20;y<EH+40;y+=30)for(var x=-20;x<EW+40;x+=30){
+  var bx=x+(R()-.5)*26,by=y+(R()-.5)*26,dx=(bx-cx)/(rx*1.45),dy=(by-cy)/(ry*2.5);
+  if(dx*dx+dy*dy<1)continue;
+  var rr=14+R()*16,tone=tones[(R()*tones.length)|0],a=.55+R()*.4,gr=g.createRadialGradient(bx,by,0,bx,by,rr);
+  gr.addColorStop(0,rgba(tone,a));gr.addColorStop(.7,rgba(tone,a*.8));gr.addColorStop(1,rgba(tone,0));
+  g.fillStyle=gr;g.beginPath();g.arc(bx,by,rr,0,6.283);g.fill()}
+ var cell=Math.max(7,EW/165);
+ for(var py=cy-ry*2.5;py<cy+ry*2.5;py+=cell)for(var qx=cx-rx*1.45;qx<cx+rx*1.45;qx+=cell){
+  var X=qx+(R()-.5)*cell*.5,Y=py+(R()-.5)*cell*.5,t=(X-cx)/rx,d2=Y-cy,hh=ry*halfH(Math.abs(t)),up=-hh,lo=hh*.78,col,al=1;
+  var nd=Math.sqrt(t*t/(1.45*1.45)+(d2*d2)/(ry*ry*6.25));if(nd>1)continue;al=Math.min(1,(1-nd)/.28);
+  if(Math.abs(t)<=1&&d2>=up&&d2<=lo){var sh=1-.5*Math.pow(Math.abs(t),2.4)-.27*Math.max(0,-d2/Math.max(hh,1));col=mix([70,74,96],[232,232,238],Math.max(0,Math.min(1,sh+(R()-.5)*.12)))}
+  else if(d2<up&&d2>=up-ry*.42&&Math.abs(t)<1.12){col=mix([160,104,92],[120,76,80],(up-d2)/(ry*.42))}
+  else if(d2<up-ry*.42&&d2>=up-ry*1.15&&Math.abs(t)<1.2){col=mix([52,64,120],[88,92,140],R()*.6)}
+  else if(d2>lo&&d2<=lo+ry*.3&&Math.abs(t)<1.05){col=[214,150,124]}
+  else{col=mix([226,160,106],[196,128,88],Math.max(0,Math.min(1,.5+(R()-.5)*.8)))}
+  g.fillStyle=rgba(col,.95*al);g.beginPath();g.arc(X,Y,cell*.62,0,6.283);g.fill()}
+ almond=new Path2D();var n=48,i2,tt;
+ for(i2=0;i2<=n;i2++){tt=-1+2*i2/n;var xx=cx+tt*rx,yy=cy-ry*halfH(Math.abs(tt));if(i2)almond.lineTo(xx,yy);else almond.moveTo(xx,yy)}
+ for(i2=n;i2>=0;i2--){tt=-1+2*i2/n;almond.lineTo(cx+tt*rx,cy+ry*halfH(Math.abs(tt))*.78)}
+ almond.closePath();
+ irisCells=[];var c2=Math.max(4,EW/300),ir=EY.ir,R2=rnd(11);
+ for(var y2=-ir;y2<=ir;y2+=c2)for(var x2=-ir;x2<=ir;x2+=c2){
+  var d=Math.sqrt(x2*x2+y2*y2);if(d>ir)continue;var q=d/ir,th=Math.atan2(y2,x2),pc;
+  if(q<.4){pc=mix([34,48,50],[58,76,74],R2()*.4)}
+  else{var nz=.5+.5*(Math.sin(th*53)*.5+Math.sin(th*29+q*9)*.5),k=Math.max(0,Math.min(1,nz*(.55+.9*(1-q))));
+   pc=mix([84,48,18],[206,150,70],k);pc=mix(pc,[236,196,118],Math.exp(-Math.pow((q-.5)/.07,2))*.7);
+   if(q>.86)pc=mix(pc,[30,18,10],Math.min(1,(q-.86)/.14))}
+  irisCells.push({x:x2,y:y2,c:rgba(pc,.97),r:c2*.78})}}
+eyeBuild();
+var eyeSec=document.getElementById('eye');
+eyeSec.addEventListener('pointermove',function(e){var r=ec.getBoundingClientRect();emx=e.clientX-r.left;emy=e.clientY-r.top});
+eyeSec.addEventListener('pointerleave',function(){emx=emy=-999});
+new IntersectionObserver(function(es){eyeOn=es[0].isIntersecting;if(eyeOn&&!stat)eyeBuild()},{threshold:0}).observe(eyeSec);
 function eframe(){
- if(eyeOn&&E.length){et+=.01;ex.clearRect(0,0,EW,EH);
-  for(var i=0;i<E.length;i++){var p=E[i],dx=p.x-emx,dy=p.y-emy,d=dx*dx+dy*dy;
-   if(d<9000&&!reduce){var f=(9000-d)/9000*2.6,m=Math.sqrt(d)||1;p.vx+=dx/m*f;p.vy+=dy/m*f}
-   p.vx+=(p.hx-p.x)*.06;p.vy+=(p.hy-p.y)*.06;p.vx*=.8;p.vy*=.8;p.x+=p.vx;p.y+=p.vy;
-   ex.globalAlpha=.92*p.a;ex.fillStyle=p.c;ex.beginPath();ex.arc(p.x,p.y,p.r,0,6.283);ex.fill()}
-  ex.globalAlpha=1;
-  var ox=emx>-900?Math.max(-1,Math.min(1,(emx/EW-.5)*2))*RC.w*.02:0,oy=emy>-900?Math.max(-1,Math.min(1,(emy/EH-.5)*2))*RC.h*.02:0,
-   cx0=RC.x0+IR[0]*RC.w+ox,cy0=RC.y0+IR[1]*RC.h+oy,r0=IR[2]*RC.w;
-  ex.shadowColor='#5fe3ff';ex.shadowBlur=22;ex.strokeStyle='#8ff0ff';ex.lineWidth=4;ex.beginPath();ex.arc(cx0,cy0,r0,0,6.283);ex.stroke();ex.shadowBlur=0;
-  ex.strokeStyle='rgba(143,240,255,.55)';ex.lineWidth=1.5;
-  [1.9,2.7].forEach(function(k,j){ex.setLineDash([10,14]);ex.lineDashOffset=-et*60*(j?-1:1);ex.beginPath();ex.arc(cx0,cy0,r0*k,0,6.283);ex.stroke()});
-  ex.setLineDash([]);ex.font='600 18px IBM Plex Sans, Arial, sans-serif';var tx=cx0-r0*.6,ty=cy0-r0*3.1,tw=ex.measureText('iris · tracking').width;ex.fillStyle='rgba(4,9,17,.8)';ex.fillRect(tx-8,ty-18,tw+16,28);ex.fillStyle='#8ff0ff';ex.fillText('iris · tracking',tx,ty+2)}
+ if(eyeOn&&stat){et+=.012;
+  var sr=eyeSec.getBoundingClientRect(),pg=Math.max(0,Math.min(1,1-sr.top/innerHeight)),ease=pg*pg*(3-2*pg),sc=reduce?1:1.28-.28*ease;
+  ex.clearRect(0,0,EW,EH);ex.save();ex.translate(EY.cx,EY.cy);ex.scale(sc,sc);ex.translate(-EY.cx,-EY.cy);
+  ex.drawImage(stat,0,0,EW,EH);
+  var tx=emx>-900?Math.max(-1,Math.min(1,(emx-EY.cx)/(EW*.35)))*EY.rx*.14:0,ty=emy>-900?Math.max(-1,Math.min(1,(emy-EY.cy)/(EH*.35)))*EY.ry*.1:0;
+  ox+=(tx-ox)*.08;oy+=(ty-oy)*.08;
+  var ix=EY.cx+ox,iy=EY.cy+oy,i;
+  ex.save();ex.clip(almond);
+  for(i=0;i<irisCells.length;i++){var c=irisCells[i];ex.fillStyle=c.c;ex.beginPath();ex.arc(ix+c.x,iy+c.y,c.r,0,6.283);ex.fill()}
+  ex.fillStyle='rgba(255,255,255,.85)';ex.beginPath();ex.ellipse(ix+EY.ir*.38,iy-EY.ir*.4,EY.ir*.1,EY.ir*.07,-.5,0,6.283);ex.fill();
+  var sg=ex.createLinearGradient(0,EY.cy-EY.ry,0,EY.cy-EY.ry*.2);sg.addColorStop(0,'rgba(8,12,24,.6)');sg.addColorStop(1,'rgba(8,12,24,0)');
+  ex.fillStyle=sg;ex.fillRect(EY.cx-EY.rx,EY.cy-EY.ry,EY.rx*2,EY.ry*.8);
+  ex.restore();
+  ex.shadowColor='#5fe3ff';ex.shadowBlur=24;ex.strokeStyle='#8ff0ff';ex.lineWidth=5;ex.beginPath();ex.arc(ix,iy,EY.pr*1.1,0,6.283);ex.stroke();ex.shadowBlur=0;
+  ex.strokeStyle='rgba(143,240,255,.5)';ex.lineWidth=1.5;
+  [1.45,1.9,2.4].forEach(function(k,j){ex.setLineDash([12,16]);ex.lineDashOffset=-et*50*(j%2?-1:1);ex.beginPath();ex.arc(ix,iy,EY.ir*k,0,6.283);ex.stroke()});
+  ex.setLineDash([]);
+  var fx=EY.cx-EY.rx*1.12,fy=EY.cy-EY.ry*1.55,fw=EY.rx*2.24,fh=EY.ry*3.1;
+  ex.strokeStyle='rgba(143,240,255,.35)';ex.lineWidth=1.2;ex.strokeRect(fx,fy,fw,fh);
+  ex.font='600 20px IBM Plex Sans, Arial, sans-serif';ex.shadowColor='rgba(4,9,17,.9)';ex.shadowBlur=10;ex.fillStyle='#8ff0ff';ex.fillText('iris · tracking',fx+10,fy-12);ex.shadowBlur=0;
+  ex.restore()}
  requestAnimationFrame(eframe)}
 eframe();
-addEventListener('resize',function(){ebuild()});
+addEventListener('resize',function(){eyeBuild()});
 
 })();
 </script>
